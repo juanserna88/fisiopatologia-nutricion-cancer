@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisiología del Paciente con Cáncer · UCM · Nutrición y Dietética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0f2e1f;
+  --green-800:#1a4030;
+  --green-700:#234d3b;
+  --green-600:#2f6b53;
+  --green-500:#4a8a6e;
+  --green-200:#c8dccc;
+  --green-100:#e3eee4;
+  --gold-700:#9a7a2d;
+  --gold-600:#b88e35;
+  --gold-500:#cba94a;
+  --gold-300:#e8d28a;
+  --cream:#f5efde;
+  --cream-soft:#faf5e8;
+  --paper:#fcf9ef;
+  --ink:#1a2b22;
+  --ink-soft:#3b4c43;
+  --rust:#b85431;
+  --rust-dark:#8e3d23;
+  --crimson:#a02838;
+  --shadow-sm:0 1px 2px rgba(15,46,31,.08);
+  --shadow-md:0 6px 24px -8px rgba(15,46,31,.18);
+  --shadow-lg:0 24px 60px -20px rgba(15,46,31,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter Tight',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-weight:400;
+  overflow-x:hidden;
+}
+.serif{font-family:'Fraunces',serif;font-optical-sizing:auto}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.82em;letter-spacing:-.01em}
+
+/* ============ TOP NAV ============ */
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(252,249,239,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(15,46,31,.08);
+  padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topnav-brand{
+  display:flex;align-items:center;gap:14px;
+  font-family:'Fraunces',serif;font-weight:600;color:var(--green-800);
+  font-size:15px;letter-spacing:-.01em;
+}
+.topnav-brand .ribbon{
+  width:28px;height:28px;display:grid;place-items:center;
+  background:var(--green-800);border-radius:50%;
+}
+.topnav-brand .ribbon svg{width:16px;height:16px;color:var(--gold-500)}
+.topnav-progress{
+  flex:1;max-width:420px;margin:0 32px;
+  height:3px;background:rgba(15,46,31,.08);border-radius:2px;overflow:hidden;
+  position:relative;
+}
+.topnav-progress-bar{
+  position:absolute;inset:0;background:linear-gradient(90deg,var(--gold-600),var(--green-700));
+  width:0%;transition:width .3s ease;
+}
+.topnav-links{display:flex;gap:6px;font-size:12px}
+.topnav-links a{
+  text-decoration:none;color:var(--ink-soft);
+  padding:6px 12px;border-radius:999px;
+  transition:all .2s;font-weight:500;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.topnav-links a:hover{background:var(--green-800);color:var(--cream)}
+.topnav-links a.active{background:var(--green-800);color:var(--cream)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(203,169,74,.12),transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(74,138,110,.18),transparent 50%),
+    linear-gradient(180deg,var(--green-900) 0%,var(--green-800) 100%);
+  color:var(--cream);
+  display:flex;align-items:center;
+  padding:120px 8% 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;
+  left:0;top:0;bottom:0;width:8px;
+  background:linear-gradient(180deg,var(--gold-500),var(--gold-700));
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.18;mix-blend-mode:overlay;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;max-width:1100px;width:100%}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gold-500);letter-spacing:.22em;text-transform:uppercase;
+  margin-bottom:36px;
+}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-500);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-title{
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  font-size:clamp(48px,8vw,112px);
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-bottom:24px;
+}
+.hero-title em{
+  font-style:italic;font-weight:400;
+  color:var(--gold-500);
+  display:block;
+}
+.hero-sub{
+  font-size:clamp(16px,1.5vw,20px);
+  color:rgba(245,239,222,.78);
+  max-width:640px;
+  margin-bottom:56px;
+  line-height:1.55;
+}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:36px 48px;max-width:880px;
+}
+.hero-meta-item{
+  border-top:1px solid rgba(203,169,74,.35);
+  padding-top:14px;
+}
+.hero-meta-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-500);margin-bottom:8px;
+}
+.hero-meta-value{font-size:14px;color:rgba(245,239,222,.92);line-height:1.5}
+.hero-meta-value strong{color:var(--cream);font-weight:600}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:rgba(245,239,222,.6);letter-spacing:.2em;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll .line{width:1px;height:30px;background:linear-gradient(180deg,var(--gold-500),transparent);animation:scrollLine 2.5s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ SECTION BASE ============ */
+section{padding:120px 8%;position:relative}
+.section-label{
+  display:flex;align-items:center;gap:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-700);
+  margin-bottom:24px;
+}
+.section-label::before{
+  content:"";display:block;width:48px;height:2px;background:var(--gold-600);
+}
+.section-title{
+  font-family:'Fraunces',serif;font-weight:400;
+  font-size:clamp(36px,5vw,68px);
+  line-height:1;letter-spacing:-.02em;
+  color:var(--green-900);
+  margin-bottom:48px;max-width:900px;
+}
+.section-title em{font-style:italic;color:var(--green-600);font-weight:300}
+
+/* ============ INDEX / NAVIGATION CARDS ============ */
+.index-section{background:var(--cream)}
+.index-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;max-width:1200px;
+}
+.index-card{
+  background:var(--paper);
+  border:1px solid rgba(15,46,31,.08);
+  border-radius:4px;
+  padding:32px 28px;
+  cursor:pointer;
+  transition:all .35s cubic-bezier(.2,.7,.3,1);
+  position:relative;overflow:hidden;
+  text-decoration:none;color:inherit;
+  display:block;
+}
+.index-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--gold-600);transform:scaleY(0);transform-origin:top;
+  transition:transform .4s ease;
+}
+.index-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--green-700)}
+.index-card:hover::before{transform:scaleY(1)}
+.index-card-num{
+  font-family:'Fraunces',serif;
+  font-size:14px;letter-spacing:.1em;font-weight:600;
+  color:var(--gold-700);margin-bottom:14px;
+}
+.index-card-title{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:22px;line-height:1.15;letter-spacing:-.01em;
+  color:var(--green-900);margin-bottom:10px;
+}
+.index-card-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+.index-card-arrow{
+  position:absolute;right:24px;bottom:20px;
+  font-size:20px;color:var(--green-700);
+  transition:transform .3s;opacity:.5;
+}
+.index-card:hover .index-card-arrow{transform:translateX(4px);opacity:1}
+
+/* ============ EPIDEMIOLOGÍA ============ */
+.epi-section{background:var(--paper)}
+.epi-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-bottom:64px;
+}
+.epi-stat{
+  background:var(--green-900);
+  color:var(--cream);
+  padding:48px 32px 36px;
+  border-radius:4px;
+  position:relative;overflow:hidden;
+}
+.epi-stat::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--gold-500);
+}
+.epi-stat-num{
+  font-family:'Fraunces',serif;
+  font-weight:300;
+  font-size:clamp(54px,7vw,88px);
+  line-height:1;color:var(--gold-500);
+  letter-spacing:-.03em;margin-bottom:12px;
+}
+.epi-stat-label{font-size:14px;color:rgba(245,239,222,.85);line-height:1.4}
+.epi-stat-source{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--gold-300);
+  letter-spacing:.15em;text-transform:uppercase;
+  margin-top:18px;padding-top:14px;
+  border-top:1px solid rgba(203,169,74,.3);
+}
+
+.epi-chart-wrap{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start;
+  background:var(--cream-soft);
+  padding:48px;border-radius:4px;
+  border:1px solid rgba(15,46,31,.08);
+}
+.chart-title{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:22px;color:var(--green-900);
+  margin-bottom:8px;letter-spacing:-.01em;
+}
+.chart-sub{font-size:12px;color:var(--ink-soft);margin-bottom:28px}
+.bar-row{margin-bottom:14px}
+.bar-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;color:var(--green-900);font-weight:500;margin-bottom:6px;
+}
+.bar-label .val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-700);font-weight:600}
+.bar-track{height:8px;background:rgba(15,46,31,.06);border-radius:2px;overflow:hidden;position:relative}
+.bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--green-700),var(--green-500));
+  border-radius:2px;width:0;
+  transition:width 1.4s cubic-bezier(.2,.7,.3,1);
+}
+.bar-fill.gold{background:linear-gradient(90deg,var(--gold-700),var(--gold-500))}
+.bar-fill.rust{background:linear-gradient(90deg,var(--rust-dark),var(--rust))}
+
+.epi-insight{
+  background:var(--green-900);color:var(--cream);
+  padding:36px 32px;border-radius:4px;position:relative;
+}
+.epi-insight::before{
+  content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;
+  background:var(--gold-500);
+}
+.epi-insight h4{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:20px;color:var(--gold-500);margin-bottom:18px;
+  padding-left:16px;
+}
+.epi-insight ul{list-style:none;padding-left:16px}
+.epi-insight li{
+  padding:10px 0;border-bottom:1px solid rgba(203,169,74,.18);
+  font-size:14px;color:rgba(245,239,222,.9);line-height:1.5;
+}
+.epi-insight li:last-child{border:none}
+.epi-insight li strong{color:var(--cream);font-weight:600}
+
+/* ============ FISIOPATOLOGÍA ============ */
+.fisio-section{background:var(--green-900);color:var(--cream)}
+.fisio-section .section-label{color:var(--gold-500)}
+.fisio-section .section-label::before{background:var(--gold-500)}
+.fisio-section .section-title{color:var(--cream)}
+.fisio-section .section-title em{color:var(--gold-500)}
+
+.warburg{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:64px;
+}
+.warburg-visual{
+  background:linear-gradient(135deg,rgba(203,169,74,.08),rgba(74,138,110,.08));
+  border:1px solid rgba(203,169,74,.2);
+  border-radius:4px;
+  padding:36px;
+  position:relative;overflow:hidden;
+}
+.warburg-eq{
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;text-align:center;
+  padding:24px;background:rgba(0,0,0,.18);border-radius:3px;
+  color:var(--gold-300);margin:20px 0 28px;
+  border-left:3px solid var(--gold-500);
+  line-height:1.7;
+}
+.warburg-eq strong{color:var(--gold-500);font-weight:600}
+.warburg h3{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:26px;color:var(--cream);margin-bottom:6px;
+}
+.warburg-sub{
+  font-size:13px;color:var(--gold-300);
+  font-style:italic;margin-bottom:20px;
+}
+.warburg p{color:rgba(245,239,222,.85);font-size:15px;line-height:1.65}
+
+.warburg-flow{
+  display:flex;align-items:center;justify-content:space-around;
+  gap:16px;margin-top:24px;
+}
+.flow-node{
+  flex:1;text-align:center;padding:18px 10px;
+  background:rgba(245,239,222,.04);border-radius:4px;
+  border:1px solid rgba(203,169,74,.15);
+}
+.flow-node .icon{
+  width:42px;height:42px;margin:0 auto 10px;
+  display:grid;place-items:center;
+  background:var(--gold-600);border-radius:50%;
+  color:var(--green-900);font-weight:700;
+}
+.flow-node-label{font-size:11px;color:rgba(245,239,222,.8);letter-spacing:.05em}
+.flow-arrow{color:var(--gold-500);font-size:20px}
+
+.metab-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;
+}
+.metab-card{
+  background:rgba(245,239,222,.05);
+  border-left:3px solid var(--gold-600);
+  padding:22px 24px;border-radius:0 3px 3px 0;
+  transition:all .3s;
+}
+.metab-card:hover{background:rgba(245,239,222,.09);border-left-color:var(--gold-500);transform:translateX(2px)}
+.metab-card h5{
+  font-family:'Fraunces',serif;font-weight:500;
+  color:var(--gold-500);font-size:16px;margin-bottom:8px;
+}
+.metab-card p{font-size:13px;color:rgba(245,239,222,.78);line-height:1.55}
+
+/* ============ CAQUEXIA ============ */
+.cachexia-section{background:var(--cream)}
+.stages-bar{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  border-radius:4px;overflow:hidden;
+  margin-bottom:48px;box-shadow:var(--shadow-md);
+}
+.stage{
+  padding:36px 32px;cursor:pointer;
+  transition:all .3s;position:relative;
+  border-right:1px solid rgba(0,0,0,.08);
+}
+.stage:last-child{border-right:none}
+.stage-1{background:linear-gradient(180deg,var(--green-600),var(--green-700));color:var(--cream)}
+.stage-2{background:linear-gradient(180deg,#c46a35,var(--rust-dark));color:var(--cream)}
+.stage-3{background:linear-gradient(180deg,#a02838,#7a1c2a);color:var(--cream)}
+.stage-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.2em;
+  opacity:.7;margin-bottom:10px;
+}
+.stage-name{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:24px;margin-bottom:20px;letter-spacing:-.01em;
+}
+.stage ul{list-style:none}
+.stage li{
+  font-size:13.5px;padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  line-height:1.4;
+}
+.stage li:last-child{border:none}
+.stage-tag{
+  display:inline-block;
+  margin-top:18px;padding:6px 14px;
+  background:rgba(0,0,0,.25);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;border-radius:2px;
+}
+
+.key-message{
+  background:var(--green-900);color:var(--cream);
+  padding:32px 40px;border-radius:4px;
+  display:flex;align-items:center;gap:24px;
+  border-left:6px solid var(--gold-500);
+}
+.key-message .ico{
+  flex-shrink:0;width:48px;height:48px;
+  background:var(--gold-500);color:var(--green-900);
+  border-radius:50%;display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-size:24px;font-weight:600;
+}
+.key-message .text{font-style:italic;font-family:'Fraunces',serif;font-size:18px;line-height:1.45}
+.key-message .text strong{color:var(--gold-500);font-weight:600;font-style:normal}
+
+/* ============ TIPOS DE CÁNCER (TABS) ============ */
+.types-section{background:var(--paper)}
+.tabs{
+  display:flex;flex-wrap:wrap;gap:0;
+  border-bottom:1px solid rgba(15,46,31,.15);
+  margin-bottom:0;
+}
+.tab{
+  padding:18px 26px;cursor:pointer;
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:18px;color:var(--ink-soft);
+  background:none;border:none;
+  border-bottom:3px solid transparent;
+  transition:all .25s;
+  margin-bottom:-1px;
+  letter-spacing:-.01em;
+}
+.tab:hover{color:var(--green-700)}
+.tab.active{
+  color:var(--green-900);
+  border-bottom-color:var(--gold-600);
+}
+.tab .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--gold-700);
+  margin-right:10px;letter-spacing:.1em;
+  display:inline-block;vertical-align:middle;
+}
+
+.tab-content{display:none;padding:48px 0;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.cancer-card{
+  display:grid;grid-template-columns:1.2fr 2fr;gap:48px;
+}
+.cancer-hero{
+  background:linear-gradient(160deg,var(--green-900),var(--green-800));
+  color:var(--cream);
+  padding:48px 36px;border-radius:4px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cancer-hero::before{
+  content:"";position:absolute;
+  top:-40px;right:-40px;width:160px;height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(203,169,74,.18),transparent 70%);
+}
+.cancer-icon{
+  width:72px;height:72px;margin:0 auto 22px;
+  background:var(--gold-500);border-radius:50%;
+  display:grid;place-items:center;color:var(--green-900);
+  position:relative;z-index:2;
+}
+.cancer-icon svg{width:36px;height:36px}
+.cancer-stat{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:54px;color:var(--gold-500);line-height:1;
+  letter-spacing:-.03em;
+}
+.cancer-stat-label{
+  font-size:13px;color:rgba(245,239,222,.85);
+  margin-top:8px;margin-bottom:28px;
+}
+.cancer-risk{
+  text-align:left;background:rgba(0,0,0,.18);
+  padding:20px;border-radius:3px;
+  border-left:3px solid var(--gold-500);
+}
+.cancer-risk h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-500);margin-bottom:12px;
+}
+.cancer-risk ul{list-style:none;font-size:13px}
+.cancer-risk li{padding:4px 0;color:rgba(245,239,222,.85)}
+.cancer-risk li::before{content:"·  ";color:var(--gold-500);font-weight:700}
+
+.cancer-detail{display:grid;grid-template-rows:auto auto;gap:32px}
+.detail-block h4{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:22px;color:var(--green-900);
+  margin-bottom:18px;letter-spacing:-.01em;
+}
+.detail-items{display:grid;gap:14px}
+.detail-item{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;
+  padding:16px 20px;background:var(--cream-soft);
+  border-radius:3px;border-left:3px solid var(--gold-600);
+  transition:all .25s;
+}
+.detail-item:hover{border-left-color:var(--green-700);background:var(--cream)}
+.detail-item .label{
+  font-family:'Fraunces',serif;font-weight:600;
+  color:var(--green-800);font-size:14px;
+  letter-spacing:-.005em;white-space:nowrap;
+}
+.detail-item .val{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+
+.priority-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+}
+.priority-pill{
+  background:var(--green-900);color:var(--cream);
+  padding:18px;border-radius:3px;
+  text-align:center;transition:all .25s;cursor:default;
+}
+.priority-pill:hover{background:var(--green-700);transform:translateY(-2px)}
+.priority-pill .icon{font-size:22px;margin-bottom:8px;color:var(--gold-500)}
+.priority-pill .title{
+  font-family:'Fraunces',serif;font-weight:500;
+  color:var(--gold-500);font-size:14px;margin-bottom:6px;
+}
+.priority-pill .desc{font-size:11.5px;color:rgba(245,239,222,.78);line-height:1.4}
+
+/* Tabla colorrectal */
+.crc-table{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid rgba(15,46,31,.12);border-radius:3px;overflow:hidden;
+  margin-top:18px;
+}
+.crc-col h6{
+  padding:14px 18px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--cream);text-align:center;
+}
+.crc-risk h6{background:var(--crimson)}
+.crc-prot h6{background:var(--green-700)}
+.crc-col ul{list-style:none;padding:14px 18px;background:var(--cream-soft);min-height:200px}
+.crc-col li{padding:8px 0;font-size:13.5px;color:var(--ink);border-bottom:1px solid rgba(15,46,31,.08)}
+.crc-col li:last-child{border:none}
+.crc-risk ul{background:#faeeed}
+.crc-prot ul{background:#eef3ec}
+
+/* Dúo */
+.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.duo-card{
+  background:var(--cream-soft);border-radius:4px;
+  padding:32px 28px;border-top:4px solid var(--gold-600);
+}
+.duo-card h3{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:26px;color:var(--green-900);margin-bottom:6px;
+  letter-spacing:-.01em;display:flex;align-items:center;gap:14px;
+}
+.duo-card h3 .ic{
+  width:38px;height:38px;background:var(--green-900);
+  border-radius:50%;display:grid;place-items:center;color:var(--gold-500);
+}
+.duo-sub{font-style:italic;color:var(--gold-700);font-size:13px;margin-bottom:24px;font-family:'Fraunces',serif}
+.duo-card h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--green-700);margin:24px 0 12px;
+}
+.duo-card ul{list-style:none}
+.duo-card li{
+  padding:8px 0 8px 18px;font-size:13.5px;color:var(--ink-soft);
+  line-height:1.5;position:relative;
+}
+.duo-card li::before{
+  content:"";position:absolute;left:0;top:18px;
+  width:6px;height:6px;background:var(--gold-600);border-radius:50%;
+}
+
+/* Tres tumores digestivos */
+.tri-banner{
+  background:var(--green-900);color:var(--cream);
+  padding:24px 32px;border-radius:4px;
+  margin-bottom:28px;font-size:15px;
+  border-left:4px solid var(--gold-500);
+}
+.tri-banner strong{color:var(--gold-500);font-weight:600}
+.tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tri-card{
+  background:var(--paper);border:1px solid rgba(15,46,31,.1);
+  border-radius:4px;overflow:hidden;
+}
+.tri-head{
+  padding:18px 22px;background:var(--gold-600);color:var(--green-900);
+  font-family:'Fraunces',serif;font-weight:600;font-size:18px;
+  display:flex;align-items:center;gap:12px;
+}
+.tri-body{padding:20px 22px}
+.tri-body h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--green-700);margin:12px 0 8px;
+}
+.tri-body h6:first-child{margin-top:0}
+.tri-body p{font-size:13px;color:var(--ink-soft);line-height:1.55;margin-bottom:8px}
+.tri-body ul{list-style:none;font-size:13px}
+.tri-body li{padding:5px 0 5px 16px;position:relative;color:var(--ink-soft);line-height:1.5}
+.tri-body li::before{content:"›";position:absolute;left:0;color:var(--gold-600);font-weight:700}
+
+/* ============ VALORACIÓN NUTRICIONAL ============ */
+.eval-section{background:var(--green-100)}
+.eval-flow{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-bottom:60px;position:relative;
+}
+.eval-step{
+  background:var(--paper);
+  padding:28px 24px;border-radius:4px;
+  position:relative;border-top:4px solid var(--green-700);
+  transition:all .3s;
+}
+.eval-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.eval-step-n{
+  width:36px;height:36px;background:var(--gold-600);color:var(--green-900);
+  border-radius:50%;display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:600;font-size:18px;
+  margin-bottom:16px;
+}
+.eval-step h5{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:18px;color:var(--green-900);margin-bottom:6px;
+}
+.eval-step p{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+.tools-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:60px;
+}
+.tool-card{
+  background:var(--paper);border-radius:4px;
+  overflow:hidden;transition:all .3s;
+  cursor:pointer;border:1px solid rgba(15,46,31,.08);
+}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.tool-head{
+  background:var(--gold-600);color:var(--green-900);
+  padding:20px 24px;text-align:center;
+}
+.tool-head h4{
+  font-family:'Fraunces',serif;font-weight:700;
+  font-size:32px;letter-spacing:-.01em;
+}
+.tool-head .acronym{font-size:12px;font-style:italic;font-weight:400;margin-top:4px}
+.tool-body{padding:22px 24px}
+.tool-ind{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green-700);font-weight:600;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid rgba(15,46,31,.08);
+}
+.tool-body ul{list-style:none}
+.tool-body li{
+  font-size:13px;padding:6px 0 6px 16px;position:relative;
+  color:var(--ink-soft);line-height:1.5;
+}
+.tool-body li::before{
+  content:"›";position:absolute;left:0;color:var(--gold-700);font-weight:700;
+}
+.tool-cutoff{
+  margin-top:14px;padding:10px 14px;background:var(--green-700);
+  color:var(--cream);text-align:center;border-radius:2px;
+  font-size:12px;font-weight:600;letter-spacing:.05em;
+}
+
+/* VGS-OP */
+.vgs-wrap{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:36px;
+  background:var(--paper);padding:40px;border-radius:4px;
+  margin-bottom:60px;border:1px solid rgba(15,46,31,.08);
+}
+.vgs-info h4{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:24px;color:var(--green-900);margin-bottom:12px;
+}
+.vgs-info p{font-size:14px;color:var(--ink-soft);line-height:1.6;margin-bottom:20px}
+.vgs-info h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-700);margin-bottom:14px;
+}
+.vgs-info ul{list-style:none}
+.vgs-info li{
+  padding:8px 0;font-size:13.5px;color:var(--ink);
+  border-bottom:1px dashed rgba(15,46,31,.15);
+  display:flex;align-items:center;gap:12px;
+}
+.vgs-info li::before{
+  content:"";width:6px;height:6px;background:var(--green-600);
+  border-radius:50%;flex-shrink:0;
+}
+
+.vgs-cats{display:grid;gap:12px}
+.vgs-cat{
+  display:grid;grid-template-columns:60px 1fr;gap:18px;
+  border-radius:3px;overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.vgs-cat .letter{
+  display:grid;place-items:center;
+  color:var(--cream);font-family:'Fraunces',serif;
+  font-size:38px;font-weight:600;
+}
+.vgs-cat-A .letter{background:var(--green-600)}
+.vgs-cat-B .letter{background:#c46a35}
+.vgs-cat-C .letter{background:var(--crimson)}
+.vgs-cat .info{background:var(--paper);padding:18px 22px}
+.vgs-cat .info h5{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:16px;color:var(--green-900);margin-bottom:4px;
+}
+.vgs-cat .info p{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+
+/* ESPEN Table */
+.espen-wrap{
+  background:var(--paper);
+  border-radius:4px;
+  padding:40px;border:1px solid rgba(15,46,31,.08);
+}
+.espen-wrap h4{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:24px;color:var(--green-900);margin-bottom:8px;
+}
+.espen-wrap .cite{
+  font-style:italic;color:var(--gold-700);font-size:13px;margin-bottom:24px;
+  font-family:'Fraunces',serif;
+}
+.espen-table{
+  width:100%;border-collapse:collapse;
+  font-size:13.5px;margin-bottom:24px;
+}
+.espen-table th{
+  text-align:left;padding:14px 16px;
+  background:var(--green-900);color:var(--gold-500);
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+}
+.espen-table td{
+  padding:14px 16px;border-bottom:1px solid rgba(15,46,31,.08);
+  color:var(--ink);
+}
+.espen-table tr:hover td{background:var(--cream-soft)}
+.espen-table td:first-child{font-family:'Fraunces',serif;font-weight:600;color:var(--green-800);font-size:14.5px}
+.espen-table td:nth-child(2){font-family:'JetBrains Mono',monospace;color:var(--gold-700);font-weight:600}
+.espen-table td:last-child{color:var(--ink-soft);font-size:13px}
+
+.espen-modulators{
+  background:var(--green-900);color:var(--cream);
+  padding:24px 28px;border-radius:3px;
+  border-left:4px solid var(--gold-500);
+}
+.espen-modulators h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-500);margin-bottom:14px;
+}
+.espen-mod-list{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;
+  list-style:none;
+}
+.espen-mod-list li{
+  padding:6px 0 6px 18px;position:relative;font-size:13px;color:rgba(245,239,222,.88);
+}
+.espen-mod-list li::before{
+  content:"›";position:absolute;left:0;color:var(--gold-500);font-weight:700;
+}
+
+/* ============ INTERACTIVE CALCULATOR ============ */
+.calc-section{background:var(--green-900);color:var(--cream);padding:120px 8%}
+.calc-section .section-label{color:var(--gold-500)}
+.calc-section .section-label::before{background:var(--gold-500)}
+.calc-section .section-title{color:var(--cream)}
+.calc-section .section-title em{color:var(--gold-500)}
+
+.calc-wrap{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:48px;
+  background:rgba(245,239,222,.04);
+  border:1px solid rgba(203,169,74,.2);
+  padding:40px;border-radius:6px;
+}
+.calc-input h4{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:22px;color:var(--gold-500);margin-bottom:24px;
+}
+.input-group{margin-bottom:20px}
+.input-group label{
+  display:block;font-size:13px;color:rgba(245,239,222,.85);
+  margin-bottom:8px;font-weight:500;
+}
+.input-group label .unit{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--gold-300);margin-left:6px;
+}
+.input-group input{
+  width:100%;padding:14px 16px;background:rgba(0,0,0,.25);
+  border:1px solid rgba(203,169,74,.25);
+  color:var(--cream);font-size:15px;
+  font-family:'Inter Tight',sans-serif;
+  border-radius:3px;transition:all .2s;
+}
+.input-group input:focus{
+  outline:none;border-color:var(--gold-500);
+  background:rgba(0,0,0,.4);
+}
+.input-group select{
+  width:100%;padding:14px 16px;background:rgba(0,0,0,.25);
+  border:1px solid rgba(203,169,74,.25);
+  color:var(--cream);font-size:14px;
+  font-family:'Inter Tight',sans-serif;
+  border-radius:3px;cursor:pointer;
+}
+.input-group select:focus{outline:none;border-color:var(--gold-500)}
+.input-radio{display:flex;gap:8px;flex-wrap:wrap}
+.input-radio label{
+  flex:1;min-width:100px;padding:12px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(203,169,74,.18);
+  border-radius:3px;cursor:pointer;text-align:center;
+  font-size:13px;transition:all .25s;
+  margin:0;
+}
+.input-radio input{display:none}
+.input-radio label.selected{
+  background:var(--gold-600);
+  color:var(--green-900);border-color:var(--gold-500);
+  font-weight:600;
+}
+.btn-calc{
+  width:100%;padding:16px;margin-top:8px;
+  background:var(--gold-500);color:var(--green-900);
+  border:none;border-radius:3px;
+  font-family:'Fraunces',serif;font-weight:600;
+  font-size:16px;letter-spacing:.02em;
+  cursor:pointer;transition:all .2s;
+}
+.btn-calc:hover{background:var(--gold-300);transform:translateY(-1px)}
+
+.calc-output{
+  display:flex;flex-direction:column;justify-content:center;
+}
+.calc-output-empty{
+  text-align:center;color:rgba(245,239,222,.45);
+  font-style:italic;font-family:'Fraunces',serif;
+  padding:40px 20px;
+}
+.calc-result{display:none}
+.calc-result.show{display:block;animation:fadeIn .5s ease}
+.calc-result h4{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-500);margin-bottom:18px;padding-bottom:14px;
+  border-bottom:1px solid rgba(203,169,74,.25);
+}
+.result-item{
+  display:grid;grid-template-columns:1fr auto;
+  padding:14px 0;border-bottom:1px solid rgba(203,169,74,.12);
+  align-items:baseline;
+}
+.result-item .lbl{
+  font-size:14px;color:rgba(245,239,222,.85);
+}
+.result-item .lbl small{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--gold-300);display:block;margin-top:2px;letter-spacing:.06em}
+.result-item .val{
+  font-family:'Fraunces',serif;font-weight:500;font-size:22px;
+  color:var(--gold-500);text-align:right;
+}
+.result-item .val small{font-size:12px;color:rgba(245,239,222,.6);font-weight:400;font-family:'JetBrains Mono',monospace;margin-left:4px}
+.result-note{
+  margin-top:20px;padding:14px 18px;
+  background:rgba(203,169,74,.1);
+  border-left:3px solid var(--gold-500);
+  font-size:12.5px;line-height:1.5;color:rgba(245,239,222,.85);font-style:italic;
+}
+
+/* ============ QUIZ ============ */
+.quiz-section{background:var(--paper)}
+.quiz-wrap{max-width:900px;margin:0 auto}
+.quiz-card{
+  background:var(--cream-soft);border-radius:4px;
+  padding:40px 44px;border:1px solid rgba(15,46,31,.08);
+  position:relative;
+}
+.quiz-progress{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:24px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--gold-700);letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.quiz-progress-bar{
+  flex:1;margin:0 16px;height:3px;
+  background:rgba(15,46,31,.08);border-radius:2px;overflow:hidden;
+}
+.quiz-progress-fill{
+  height:100%;background:var(--gold-600);
+  width:0%;transition:width .4s ease;
+}
+.quiz-question{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:22px;color:var(--green-900);
+  line-height:1.35;margin-bottom:28px;letter-spacing:-.01em;
+}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{
+  padding:18px 22px;background:var(--paper);
+  border:1px solid rgba(15,46,31,.12);
+  border-radius:3px;cursor:pointer;
+  font-size:14.5px;color:var(--ink);
+  transition:all .2s;text-align:left;
+  display:flex;align-items:center;gap:14px;
+  font-family:'Inter Tight',sans-serif;
+}
+.quiz-option:hover{border-color:var(--green-700);background:var(--cream)}
+.quiz-option .opt-letter{
+  flex-shrink:0;width:28px;height:28px;
+  background:var(--green-100);color:var(--green-800);
+  border-radius:50%;display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:600;font-size:13px;
+}
+.quiz-option.correct{
+  background:#e3f0e0;border-color:var(--green-600);
+}
+.quiz-option.correct .opt-letter{background:var(--green-600);color:var(--cream)}
+.quiz-option.incorrect{
+  background:#fae5e2;border-color:var(--crimson);
+}
+.quiz-option.incorrect .opt-letter{background:var(--crimson);color:var(--cream)}
+.quiz-option.disabled{cursor:not-allowed;opacity:.55}
+.quiz-option.disabled:hover{border-color:rgba(15,46,31,.12);background:var(--paper)}
+.quiz-feedback{
+  margin-top:22px;padding:18px 22px;border-radius:3px;
+  font-size:13.5px;line-height:1.55;display:none;
+}
+.quiz-feedback.show{display:block;animation:fadeIn .35s}
+.quiz-feedback.ok{background:#e3f0e0;border-left:3px solid var(--green-600);color:var(--green-900)}
+.quiz-feedback.no{background:#fae5e2;border-left:3px solid var(--crimson);color:var(--rust-dark)}
+.quiz-feedback strong{font-family:'Fraunces',serif;display:block;margin-bottom:4px;font-size:14px}
+
+.quiz-controls{
+  display:flex;justify-content:space-between;
+  margin-top:24px;
+}
+.btn-quiz{
+  padding:12px 24px;background:var(--green-800);color:var(--cream);
+  border:none;border-radius:3px;
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:14px;cursor:pointer;transition:all .2s;
+}
+.btn-quiz:hover{background:var(--green-700)}
+.btn-quiz:disabled{opacity:.4;cursor:not-allowed}
+.btn-quiz.gold{background:var(--gold-600);color:var(--green-900)}
+.btn-quiz.gold:hover{background:var(--gold-500)}
+
+.quiz-result{
+  display:none;text-align:center;padding:40px 20px;
+}
+.quiz-result.show{display:block;animation:fadeIn .5s}
+.quiz-result-score{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:88px;color:var(--gold-600);line-height:1;
+  margin-bottom:8px;letter-spacing:-.02em;
+}
+.quiz-result-score span{color:var(--green-900);font-size:48px}
+.quiz-result-msg{
+  font-family:'Fraunces',serif;font-style:italic;
+  font-size:20px;color:var(--green-900);margin-bottom:24px;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  background:var(--green-900);color:var(--cream);
+  padding:80px 8% 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.footer::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:120px;height:4px;background:var(--gold-500);
+}
+.footer-title{
+  font-family:'Fraunces',serif;font-weight:200;
+  font-size:clamp(48px,7vw,96px);
+  line-height:1;letter-spacing:-.03em;
+  color:var(--cream);margin-bottom:8px;
+}
+.footer-title em{font-style:italic;color:var(--gold-500);font-weight:300}
+.footer-author{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:20px;color:var(--gold-500);margin-top:32px;
+}
+.footer-roles{
+  font-size:13px;color:rgba(245,239,222,.65);
+  margin-top:6px;line-height:1.6;
+}
+.footer-meta{
+  margin-top:48px;padding-top:24px;
+  border-top:1px solid rgba(203,169,74,.2);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(245,239,222,.5);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .topnav{padding:12px 20px}
+  .topnav-progress{margin:0 12px;max-width:none}
+  .topnav-links{display:none}
+  section{padding:80px 6%}
+  .hero{padding:120px 6% 60px}
+  .epi-stats{grid-template-columns:1fr;gap:14px}
+  .epi-chart-wrap{grid-template-columns:1fr;padding:32px 24px}
+  .warburg{grid-template-columns:1fr}
+  .stages-bar{grid-template-columns:1fr}
+  .cancer-card{grid-template-columns:1fr;gap:24px}
+  .tri-grid{grid-template-columns:1fr}
+  .duo-grid{grid-template-columns:1fr}
+  .eval-flow{grid-template-columns:1fr 1fr}
+  .tools-grid{grid-template-columns:1fr}
+  .vgs-wrap{grid-template-columns:1fr;padding:28px}
+  .espen-wrap{padding:24px}
+  .espen-mod-list{grid-template-columns:1fr 1fr}
+  .calc-wrap{grid-template-columns:1fr;padding:24px}
+  .quiz-card{padding:28px 22px}
+  .tab{padding:14px 16px;font-size:15px}
+  .key-message{flex-direction:column;text-align:center;padding:24px}
+}
+@media (max-width:560px){
+  .eval-flow{grid-template-columns:1fr}
+  .espen-mod-list{grid-template-columns:1fr}
+  .espen-table{font-size:12px}
+  .espen-table th,.espen-table td{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="ribbon">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L9 8 L4 9 L7.5 13 L6.5 19 L12 16 L17.5 19 L16.5 13 L20 9 L15 8 Z"/></svg>
+    </div>
+    <span>UCM · Fisiología del Cáncer</span>
+  </div>
+  <div class="topnav-progress"><div class="topnav-progress-bar" id="navProgress"></div></div>
+  <div class="topnav-links">
+    <a href="#epi" class="nav-link">Epidemiología</a>
+    <a href="#fisio" class="nav-link">Fisiopatología</a>
+    <a href="#caquexia" class="nav-link">Caquexia</a>
+    <a href="#tipos" class="nav-link">Tipos</a>
+    <a href="#valoracion" class="nav-link">Valoración</a>
+    <a href="#calc" class="nav-link">Calculadora</a>
+    <a href="#quiz" class="nav-link">Quiz</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>Fisiopatología Aplicada · Nutrición y Dietética · UCM 2026</span>
+    </div>
+    <h1 class="hero-title">
+      Fisiología del paciente
+      <em>con cáncer</em>
+    </h1>
+    <p class="hero-sub">
+      Tipos de cáncer más comunes en la práctica clínica, fisiopatología metabólica del huésped
+      y valoración nutricional aplicada al rol del nutricionista-dietista.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Docente</div>
+        <div class="hero-meta-value"><strong>Juan David Serna Zuluaga, MD, MSc</strong><br>Médico · Magíster en Educación y Transformación Digital</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Institución</div>
+        <div class="hero-meta-value">Universidad Católica de Manizales<br><strong>Programa de Nutrición y Dietética</strong></div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Recurso interactivo</div>
+        <div class="hero-meta-value">6 secciones de contenido · Calculadora ESPEN · Quiz de autoevaluación</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Explora</span>
+    <div class="line"></div>
+  </div>
+</header>
+
+<!-- ============ ÍNDICE ============ -->
+<section class="index-section">
+  <div class="section-label">Mapa del recurso</div>
+  <h2 class="section-title">Seis dominios, <em>una mirada integrada</em></h2>
+  <div class="index-grid">
+    <a href="#epi" class="index-card">
+      <div class="index-card-num">01 — Epidemiología</div>
+      <h3 class="index-card-title">Carga global y nacional</h3>
+      <p class="index-card-desc">GLOBOCAN 2022, mortalidad y los cánceres más frecuentes en Colombia.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+    <a href="#fisio" class="index-card">
+      <div class="index-card-num">02 — Fisiopatología</div>
+      <h3 class="index-card-title">Reprogramación metabólica</h3>
+      <p class="index-card-desc">Efecto Warburg, inflamación pro-tumoral y catabolismo sistémico.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+    <a href="#caquexia" class="index-card">
+      <div class="index-card-num">03 — Síndrome cardinal</div>
+      <h3 class="index-card-title">Anorexia–caquexia tumoral</h3>
+      <p class="index-card-desc">Estadios Fearon, sarcopenia oncológica y mioesteatosis.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+    <a href="#tipos" class="index-card">
+      <div class="index-card-num">04 — Práctica clínica</div>
+      <h3 class="index-card-title">Tipos de cáncer más comunes</h3>
+      <p class="index-card-desc">Mama, próstata, colorrectal, gástrico, pulmonar y digestivos altos.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+    <a href="#valoracion" class="index-card">
+      <div class="index-card-num">05 — Evaluación</div>
+      <h3 class="index-card-title">Valoración nutricional</h3>
+      <p class="index-card-desc">Tamizaje (MST, NRS-2002, MUST), VGS-OP y guías ESPEN 2021.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+    <a href="#calc" class="index-card">
+      <div class="index-card-num">06 — Aplicación</div>
+      <h3 class="index-card-title">Calculadora ESPEN + Quiz</h3>
+      <p class="index-card-desc">Estima requerimientos energético-proteicos y autoevalúa tu aprendizaje.</p>
+      <div class="index-card-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 01 EPIDEMIOLOGÍA ============ -->
+<section id="epi" class="epi-section">
+  <div class="section-label">01 · Magnitud del problema</div>
+  <h2 class="section-title">Carga <em>global y local</em> del cáncer</h2>
+
+  <div class="epi-stats">
+    <div class="epi-stat">
+      <div class="epi-stat-num">20<span style="font-size:.55em">M</span></div>
+      <div class="epi-stat-label">Casos nuevos por año en el mundo</div>
+      <div class="epi-stat-source">GLOBOCAN 2022</div>
+    </div>
+    <div class="epi-stat">
+      <div class="epi-stat-num">9.7<span style="font-size:.55em">M</span></div>
+      <div class="epi-stat-label">Muertes por cáncer al año</div>
+      <div class="epi-stat-source">OMS 2024</div>
+    </div>
+    <div class="epi-stat">
+      <div class="epi-stat-num">1<span style="font-size:.5em"> de </span>5</div>
+      <div class="epi-stat-label">Personas desarrollará cáncer en su vida</div>
+      <div class="epi-stat-source">Riesgo global</div>
+    </div>
+  </div>
+
+  <div class="epi-chart-wrap">
+    <div>
+      <h3 class="chart-title">Cánceres más frecuentes en Colombia</h3>
+      <div class="chart-sub">Incidencia anual estimada — GLOBOCAN 2022</div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Próstata</span><span class="val">16.461</span></div>
+        <div class="bar-track"><div class="bar-fill gold" data-w="100"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Mama</span><span class="val">16.177</span></div>
+        <div class="bar-track"><div class="bar-fill gold" data-w="98"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Colon y recto</span><span class="val">9.870</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="60"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Estómago</span><span class="val">8.214</span></div>
+        <div class="bar-track"><div class="bar-fill rust" data-w="50"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Pulmón</span><span class="val">7.146</span></div>
+        <div class="bar-track"><div class="bar-fill rust" data-w="43"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Cuello uterino</span><span class="val">4.742</span></div>
+        <div class="bar-track"><div class="bar-fill" data-w="29"></div></div>
+      </div>
+    </div>
+    <div class="epi-insight">
+      <h4>Lectura clínica</h4>
+      <ul>
+        <li><strong>Próstata y mama</strong> lideran la incidencia en ambos sexos.</li>
+        <li><strong>Cáncer gástrico</strong> con alta mortalidad en Andes y Pacífico colombiano.</li>
+        <li><strong>Colon-recto</strong> con tendencia creciente en adultos jóvenes.</li>
+        <li><strong>Pulmón</strong> sigue siendo la primera causa global de mortalidad por cáncer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 FISIOPATOLOGÍA ============ -->
+<section id="fisio" class="fisio-section">
+  <div class="section-label">02 · Fisiopatología metabólica</div>
+  <h2 class="section-title">Reprogramación metabólica <em>del tumor</em></h2>
+
+  <div class="warburg">
+    <div class="warburg-visual">
+      <h3>Efecto Warburg</h3>
+      <div class="warburg-sub">Glucólisis aerobia tumoral</div>
+      <p>La célula tumoral consume grandes cantidades de glucosa y la convierte
+      preferentemente en lactato, <strong style="color:var(--gold-500)">incluso en presencia de oxígeno</strong>.</p>
+      <div class="warburg-eq">
+        Glucosa → 2 Lactato + <strong>2 ATP</strong><br>
+        <span style="color:rgba(245,239,222,.55);font-size:.85em">vs. 36 ATP por fosforilación oxidativa</span>
+      </div>
+      <div class="warburg-flow">
+        <div class="flow-node"><div class="icon">G</div><div class="flow-node-label">Glucosa</div></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node"><div class="icon">L</div><div class="flow-node-label">Lactato</div></div>
+        <span class="flow-arrow">+</span>
+        <div class="flow-node"><div class="icon">⚡</div><div class="flow-node-label">2 ATP</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:26px;color:var(--cream);margin-bottom:6px">Consecuencias clínico-nutricionales</h3>
+      <div class="warburg-sub" style="margin-bottom:24px">El tumor compite con el huésped por sustratos energéticos</div>
+      <div class="metab-grid">
+        <div class="metab-card">
+          <h5>Pérdida energética</h5>
+          <p>El tumor "desperdicia" calorías del huésped por baja eficiencia metabólica.</p>
+        </div>
+        <div class="metab-card">
+          <h5>Hipermetabolismo</h5>
+          <p>Gasto energético en reposo aumentado en muchos pacientes oncológicos.</p>
+        </div>
+        <div class="metab-card">
+          <h5>Demanda de aminoácidos</h5>
+          <p>Alta captación tumoral de glutamina y otros aminoácidos plasmáticos.</p>
+        </div>
+        <div class="metab-card">
+          <h5>Catabolismo proteico</h5>
+          <p>Proteólisis muscular acelerada que conduce a sarcopenia progresiva.</p>
+        </div>
+        <div class="metab-card">
+          <h5>Lipólisis activa</h5>
+          <p>Movilización de tejido adiposo subcutáneo y visceral por LMF.</p>
+        </div>
+        <div class="metab-card">
+          <h5>Inflamación sistémica</h5>
+          <p>TNF-α, IL-1 e IL-6 inducen anorexia central, fiebre y catabolismo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 CAQUEXIA ============ -->
+<section id="caquexia" class="cachexia-section">
+  <div class="section-label">03 · Síndrome cardinal en oncología</div>
+  <h2 class="section-title">Anorexia–caquexia <em>tumoral</em></h2>
+
+  <div style="background:var(--paper);padding:32px 36px;border-radius:4px;border-left:4px solid var(--gold-600);margin-bottom:40px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--gold-700);text-transform:uppercase;margin-bottom:12px">Definición · Fearon et al., Lancet Oncol 2011</div>
+    <p style="font-family:'Fraunces',serif;font-size:18px;line-height:1.55;color:var(--green-900);font-weight:400">
+      Síndrome multifactorial caracterizado por <strong style="color:var(--gold-700);font-weight:600">pérdida continua de masa muscular esquelética</strong>
+      (con o sin pérdida de grasa) que no puede revertirse completamente con soporte nutricional convencional,
+      conduciendo a deterioro funcional progresivo.
+    </p>
+  </div>
+
+  <h4 style="font-family:'Fraunces',serif;font-size:20px;color:var(--green-900);margin-bottom:20px;font-weight:500">Tres estadios clínicos · Clasificación SCRINIO / Fearon</h4>
+  <div class="stages-bar">
+    <div class="stage stage-1">
+      <div class="stage-num">Estadio 01</div>
+      <div class="stage-name">Pre-caquexia</div>
+      <ul>
+        <li>Pérdida de peso ≤ 5%</li>
+        <li>Anorexia leve</li>
+        <li>Alteraciones metabólicas tempranas</li>
+        <li>Inflamación incipiente</li>
+      </ul>
+      <div class="stage-tag">Ventana terapéutica óptima</div>
+    </div>
+    <div class="stage stage-2">
+      <div class="stage-num">Estadio 02</div>
+      <div class="stage-name">Caquexia</div>
+      <ul>
+        <li>Pérdida &gt; 5% en 6 meses</li>
+        <li>O IMC &lt; 20 + pérdida &gt; 2%</li>
+        <li>O sarcopenia + pérdida &gt; 2%</li>
+        <li>Anorexia y catabolismo activos</li>
+      </ul>
+      <div class="stage-tag">Intervención multimodal</div>
+    </div>
+    <div class="stage stage-3">
+      <div class="stage-num">Estadio 03</div>
+      <div class="stage-name">Caquexia refractaria</div>
+      <ul>
+        <li>Catabolismo no revertible</li>
+        <li>Sobrevida esperada &lt; 3 meses</li>
+        <li>Soporte enfocado en confort</li>
+        <li>Calidad de vida prioritaria</li>
+      </ul>
+      <div class="stage-tag">Manejo paliativo</div>
+    </div>
+  </div>
+
+  <div class="key-message">
+    <div class="ico">!</div>
+    <div class="text">
+      <strong>Mensaje clave:</strong> el nutricionista debe identificar la pre-caquexia precozmente:
+      es ahí donde la intervención impacta la sobrevida y la calidad de vida.
+    </div>
+  </div>
+
+  <!-- Sarcopenia y mioesteatosis -->
+  <div style="margin-top:64px">
+    <div class="section-label" style="margin-bottom:18px">Pérdida funcional</div>
+    <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:34px;color:var(--green-900);margin-bottom:32px;letter-spacing:-.01em">
+      Sarcopenia oncológica <em style="color:var(--green-600);font-weight:300">y mioesteatosis</em>
+    </h3>
+
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:28px">
+      <div style="background:var(--paper);padding:32px;border-radius:4px;border:1px solid rgba(15,46,31,.08)">
+        <h4 style="font-family:'Fraunces',serif;font-weight:500;font-size:22px;color:var(--green-900);margin-bottom:14px">
+          🦴 Sarcopenia en cáncer
+        </h4>
+        <p style="font-size:14px;color:var(--ink-soft);margin-bottom:20px;line-height:1.6">
+          Pérdida de <strong>masa, fuerza y función muscular</strong> que en oncología puede coexistir
+          con peso normal o sobrepeso (<em style="color:var(--gold-700)">obesidad sarcopénica</em>).
+        </p>
+        <h6 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700);margin-bottom:14px">Diagnóstico — EWGSOP2 adaptado</h6>
+        <ul style="list-style:none">
+          <li style="padding:10px 0 10px 22px;border-bottom:1px dashed rgba(15,46,31,.12);position:relative;font-size:13.5px;color:var(--ink)">
+            <span style="position:absolute;left:0;color:var(--gold-600);font-weight:700">›</span>
+            <strong>Fuerza prensil:</strong> &lt; 27 kg ♂ / &lt; 16 kg ♀ (dinamómetro)
+          </li>
+          <li style="padding:10px 0 10px 22px;border-bottom:1px dashed rgba(15,46,31,.12);position:relative;font-size:13.5px;color:var(--ink)">
+            <span style="position:absolute;left:0;color:var(--gold-600);font-weight:700">›</span>
+            <strong>Masa muscular:</strong> TAC a nivel L3 (gold standard en oncología)
+          </li>
+          <li style="padding:10px 0 10px 22px;position:relative;font-size:13.5px;color:var(--ink)">
+            <span style="position:absolute;left:0;color:var(--gold-600);font-weight:700">›</span>
+            <strong>Desempeño físico:</strong> velocidad de marcha, SPPB
+          </li>
+        </ul>
+        <div style="margin-top:20px;padding:14px 18px;background:#fbe9c8;border-left:3px solid var(--gold-600);border-radius:2px;font-size:13px;color:var(--rust-dark);line-height:1.5">
+          <strong style="font-family:'Fraunces',serif">⚠ Impacto pronóstico:</strong>
+          la sarcopenia se asocia a mayor toxicidad por quimioterapia, más complicaciones quirúrgicas y menor sobrevida.
+        </div>
+      </div>
+
+      <div>
+        <div style="background:var(--green-900);color:var(--cream);padding:28px 30px;border-radius:4px;margin-bottom:20px">
+          <h4 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--gold-500);margin-bottom:12px">Mioesteatosis</h4>
+          <p style="font-size:13.5px;line-height:1.6;color:rgba(245,239,222,.85)">
+            <strong style="color:var(--cream)">Infiltración grasa del músculo esquelético</strong> evaluable por densidad muscular en TC.
+            Marcador independiente de mal pronóstico incluso con masa muscular conservada.
+          </p>
+        </div>
+        <h6 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700);margin-bottom:14px">Composición corporal oncológica</h6>
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead>
+            <tr style="background:var(--cream-soft)">
+              <th style="text-align:left;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700)">Compartimento</th>
+              <th style="padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700)">Cambio</th>
+              <th style="text-align:left;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700)">Implicación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);font-family:'Fraunces',serif;font-weight:500">Masa muscular</td><td style="text-align:center;color:var(--crimson);font-weight:700;border-bottom:1px solid rgba(15,46,31,.08)">↓↓↓</td><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);color:var(--ink-soft);font-size:13px">Sarcopenia, debilidad</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);font-family:'Fraunces',serif;font-weight:500">Masa grasa</td><td style="text-align:center;color:var(--gold-700);font-weight:700;border-bottom:1px solid rgba(15,46,31,.08)">↓ o ↑</td><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);color:var(--ink-soft);font-size:13px">Lipólisis o ganancia paradójica</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);font-family:'Fraunces',serif;font-weight:500">Agua corporal</td><td style="text-align:center;color:var(--green-600);font-weight:700;border-bottom:1px solid rgba(15,46,31,.08)">↑</td><td style="padding:12px 14px;border-bottom:1px solid rgba(15,46,31,.08);color:var(--ink-soft);font-size:13px">Edema, ascitis tumoral</td></tr>
+            <tr><td style="padding:12px 14px;font-family:'Fraunces',serif;font-weight:500">Mineral óseo</td><td style="text-align:center;color:var(--crimson);font-weight:700">↓</td><td style="padding:12px 14px;color:var(--ink-soft);font-size:13px">Osteopenia inducida</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TIPOS DE CÁNCER ============ -->
+<section id="tipos" class="types-section">
+  <div class="section-label">04 · Práctica clínica</div>
+  <h2 class="section-title">Tipos de cáncer <em>más comunes</em></h2>
+  <p style="font-size:15px;color:var(--ink-soft);max-width:700px;margin-bottom:36px;line-height:1.6">
+    Cada cáncer impone un patrón fisiopatológico y nutricional propio. Explora cada tumor para
+    conocer su mecanismo, su impacto sobre el estado nutricional y las prioridades de intervención.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="mama"><span class="num">01</span>Mama</button>
+    <button class="tab" data-tab="prostata"><span class="num">02</span>Próstata</button>
+    <button class="tab" data-tab="crc"><span class="num">03</span>Colorrectal</button>
+    <button class="tab" data-tab="gastrico"><span class="num">04</span>Gástrico + Pulmón</button>
+    <button class="tab" data-tab="hepato"><span class="num">05</span>Hepato-pancreático</button>
+  </div>
+
+  <!-- TAB MAMA -->
+  <div class="tab-content active" id="tab-mama">
+    <div class="cancer-card">
+      <div class="cancer-hero">
+        <div class="cancer-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 5a3 3 0 110 6 3 3 0 010-6z"/></svg>
+        </div>
+        <div class="cancer-stat">16.177</div>
+        <div class="cancer-stat-label">casos / año en Colombia · cáncer #1 en mujeres</div>
+        <div class="cancer-risk">
+          <h6>Factores de riesgo nutricionales</h6>
+          <ul>
+            <li>Obesidad postmenopáusica</li>
+            <li>Alcohol ≥ 1 trago/día</li>
+            <li>Sedentarismo</li>
+            <li>Patrón dietario occidental</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cancer-detail">
+        <div class="detail-block">
+          <h4>Fisiopatología clave</h4>
+          <div class="detail-items">
+            <div class="detail-item"><span class="label">Hormono-dependencia</span><span class="val">Receptores de estrógeno (RE+) en ~70% de los casos. El tejido graso es fuente extra-ovárica de estrógenos vía aromatasa.</span></div>
+            <div class="detail-item"><span class="label">Subtipos moleculares</span><span class="val">Luminal A, Luminal B, HER2+, triple negativo. Pronóstico y tratamiento varían sustancialmente.</span></div>
+            <div class="detail-item"><span class="label">Impacto del tratamiento</span><span class="val">Quimio (náusea, mucositis), hormonoterapia (ganancia de peso), radioterapia local con efectos cutáneos.</span></div>
+            <div class="detail-item"><span class="label">Obesidad sarcopénica</span><span class="val">Riesgo especial bajo tamoxifeno o inhibidores de aromatasa.</span></div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Prioridades nutricionales</h4>
+          <div class="priority-grid">
+            <div class="priority-pill"><div class="icon">⚖️</div><div class="title">Control de peso</div><div class="desc">Evitar IMC ≥ 30; reducir 5–10%</div></div>
+            <div class="priority-pill"><div class="icon">🫒</div><div class="title">Mediterránea</div><div class="desc">Vegetales, omega-3, oliva</div></div>
+            <div class="priority-pill"><div class="icon">🏃</div><div class="title">Ejercicio</div><div class="desc">≥150 min/sem + fuerza 2 días</div></div>
+            <div class="priority-pill"><div class="icon">🦴</div><div class="title">Salud ósea</div><div class="desc">Calcio + vit D si hormonoterapia</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB PRÓSTATA -->
+  <div class="tab-content" id="tab-prostata">
+    <div class="cancer-card">
+      <div class="cancer-hero">
+        <div class="cancer-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <div class="cancer-stat">16.461</div>
+        <div class="cancer-stat-label">casos / año en Colombia · cáncer #1 en hombres</div>
+        <div class="cancer-risk">
+          <h6>Datos clave</h6>
+          <ul>
+            <li>Histología: adenocarcinoma</li>
+            <li>Edad media: 66 años</li>
+            <li>Marcador: PSA</li>
+            <li>Gleason guía agresividad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cancer-detail">
+        <div class="detail-block">
+          <h4>Fisiopatología y tratamiento</h4>
+          <div class="detail-items">
+            <div class="detail-item"><span class="label">Dependencia androgénica</span><span class="val">Crecimiento vía receptor de andrógenos. Base de la terapia hormonal.</span></div>
+            <div class="detail-item"><span class="label">Metástasis óseas</span><span class="val">Frecuentes; afectan calidad de vida y riesgo de fractura.</span></div>
+            <div class="detail-item"><span class="label">Privación androgénica (ADT)</span><span class="val">↑ grasa corporal, ↓ masa magra, pérdida ósea acelerada.</span></div>
+            <div class="detail-item"><span class="label">Síndrome metabólico inducido</span><span class="val">Intolerancia a glucosa, dislipidemia, mayor riesgo cardiovascular.</span></div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Prioridades nutricionales</h4>
+          <div class="priority-grid">
+            <div class="priority-pill"><div class="icon">🥛</div><div class="title">Calcio + Vit D</div><div class="desc">1.000–1.200 mg/d + 800–1.000 UI</div></div>
+            <div class="priority-pill"><div class="icon">🍅</div><div class="title">Mediterránea</div><div class="desc">Tomate, omega-3, té verde</div></div>
+            <div class="priority-pill"><div class="icon">💪</div><div class="title">Fuerza</div><div class="desc">Preservar masa magra</div></div>
+            <div class="priority-pill"><div class="icon">📉</div><div class="title">Control glucémico</div><div class="desc">Vigilar resistencia a insulina</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB COLORRECTAL -->
+  <div class="tab-content" id="tab-crc">
+    <div style="background:var(--green-900);color:var(--cream);padding:32px 36px;border-radius:4px;margin-bottom:32px;border-left:4px solid var(--gold-500)">
+      <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:26px;color:var(--gold-500);margin-bottom:10px">Cáncer colorrectal</h3>
+      <p style="font-size:14.5px;line-height:1.6;color:rgba(245,239,222,.88)">
+        <strong>Tumor con mayor evidencia dieto-dependiente.</strong> La secuencia
+        <em style="color:var(--gold-300)">mucosa normal → adenoma → carcinoma</em> ocurre en años o décadas,
+        con mutaciones acumuladas en <span class="mono">APC, KRAS, TP53</span> y vías de microsatélites.
+      </p>
+    </div>
+
+    <h4 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--green-900);margin-bottom:16px">Factores dietarios</h4>
+    <div class="crc-table">
+      <div class="crc-col crc-risk">
+        <h6>↑ Riesgo</h6>
+        <ul>
+          <li>Carnes procesadas (grupo 1 IARC)</li>
+          <li>Carnes rojas (grupo 2A IARC)</li>
+          <li>Alcohol</li>
+          <li>Obesidad / sedentarismo</li>
+          <li>Dieta baja en fibra</li>
+        </ul>
+      </div>
+      <div class="crc-col crc-prot">
+        <h6>↓ Riesgo</h6>
+        <ul>
+          <li>Fibra dietaria (≥ 25–30 g/d)</li>
+          <li>Lácteos y calcio</li>
+          <li>Vegetales y frutas</li>
+          <li>Actividad física regular</li>
+          <li>Granos integrales</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--green-900);margin:36px 0 16px">Implicaciones nutricionales post-tratamiento</h4>
+    <div class="detail-items">
+      <div class="detail-item"><span class="label">Cirugía con resección</span><span class="val">Diarrea, malabsorción, riesgo de deshidratación. Ajuste de fibra y líquidos.</span></div>
+      <div class="detail-item"><span class="label">Ostomías</span><span class="val">Educación: hidratación, electrolitos, control de gas y olor; texturas progresivas.</span></div>
+      <div class="detail-item"><span class="label">Quimio (FOLFOX/FOLFIRI)</span><span class="val">Mucositis, diarrea, neuropatía. Pequeñas tomas frecuentes; fraccionar.</span></div>
+      <div class="detail-item"><span class="label">Intestino corto</span><span class="val">Si &lt; 200 cm: nutrición enteral/parenteral; glutamina condicional.</span></div>
+    </div>
+  </div>
+
+  <!-- TAB GÁSTRICO + PULMÓN -->
+  <div class="tab-content" id="tab-gastrico">
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:28px">Dos cánceres de alta mortalidad con patrones nutricionales muy distintos.</p>
+    <div class="duo-grid">
+      <div class="duo-card">
+        <h3><span class="ic">🫃</span> Cáncer gástrico</h3>
+        <div class="duo-sub">Alta carga en Colombia · 8.214 casos/año</div>
+        <h6>Fisiopatología</h6>
+        <ul>
+          <li>H. pylori → gastritis crónica → metaplasia → displasia → adenocarcinoma</li>
+          <li>Dieta rica en sal y ahumados; baja en vegetales frescos</li>
+          <li>Tabaquismo y alcohol como cofactores</li>
+        </ul>
+        <h6>Implicaciones nutricionales</h6>
+        <ul>
+          <li>Desnutrición desde el diagnóstico por anorexia y disfagia</li>
+          <li>Post-gastrectomía: dumping, déficit de B12, hierro, calcio</li>
+          <li>Tomas pequeñas y frecuentes (6–8/día); separar líquidos de sólidos</li>
+        </ul>
+      </div>
+      <div class="duo-card">
+        <h3><span class="ic">🫁</span> Cáncer de pulmón</h3>
+        <div class="duo-sub">Primera causa de muerte por cáncer en el mundo</div>
+        <h6>Fisiopatología</h6>
+        <ul>
+          <li>Tabaquismo → 80–90% de los casos</li>
+          <li>CPCNP vs CPCP: histología guía tratamiento y pronóstico</li>
+          <li>Caquexia muy frecuente: hasta 60% al diagnóstico</li>
+        </ul>
+        <h6>Implicaciones nutricionales</h6>
+        <ul>
+          <li>Anorexia + disnea limitan la ingesta funcional</li>
+          <li>Mayor GER por trabajo respiratorio aumentado</li>
+          <li>Densidad energética alta y omega-3 (EPA) con beneficio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB HEPATO-PANCREÁTICO -->
+  <div class="tab-content" id="tab-hepato">
+    <div class="tri-banner">
+      <strong>Tumores digestivos altos</strong> · Grupo con altísimo impacto nutricional porque afectan
+      directamente la digestión, la absorción y el metabolismo intermediario.
+    </div>
+    <div class="tri-grid">
+      <div class="tri-card">
+        <div class="tri-head">🫀 Hepatocarcinoma</div>
+        <div class="tri-body">
+          <h6>Fisiopatología</h6>
+          <p>Cirrosis (HBV, HCV, OH, NAFLD) → HCC. Pérdida de funciones de síntesis y detoxificación.</p>
+          <h6>Manejo nutricional</h6>
+          <ul>
+            <li>Sarcopenia y desnutrición proteica frecuentes</li>
+            <li>Restricción sódica si ascitis (&lt; 2 g Na/d)</li>
+            <li>Encefalopatía: priorizar proteína vegetal y BCAA</li>
+            <li>Evitar ayunos &gt; 4–6 h (riesgo de hipoglucemia)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tri-card">
+        <div class="tri-head">💧 Vesicular y vía biliar</div>
+        <div class="tri-body">
+          <h6>Fisiopatología</h6>
+          <p>Asociado a colelitiasis crónica, IMC alto y dieta hipergrasa. Cirugía radical afecta drenaje biliar.</p>
+          <h6>Manejo nutricional</h6>
+          <ul>
+            <li>Restricción de grasa total inicial postcirugía</li>
+            <li>TCM si esteatorrea persistente</li>
+            <li>Vitaminas liposolubles (A, D, E, K)</li>
+            <li>Fraccionamiento + texturas progresivas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tri-card">
+        <div class="tri-head">🥐 Páncreas</div>
+        <div class="tri-body">
+          <h6>Fisiopatología</h6>
+          <p>Alta mortalidad. Insuficiencia exocrina y endocrina (diabetes pancreática tipo 3c).</p>
+          <h6>Manejo nutricional</h6>
+          <ul>
+            <li>Enzimas pancreáticas con cada comida</li>
+            <li>Manejo conjunto con diabetes 3c</li>
+            <li>Densidad energética alta, fraccionada</li>
+            <li>Suplementos orales hipercalóricos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 VALORACIÓN ============ -->
+<section id="valoracion" class="eval-section">
+  <div class="section-label">05 · Valoración nutricional</div>
+  <h2 class="section-title">Del tamizaje <em>a la intervención</em></h2>
+
+  <div class="eval-flow">
+    <div class="eval-step">
+      <div class="eval-step-n">1</div>
+      <h5>Tamizaje</h5>
+      <p>MST · NRS-2002 · MUST. Identificar riesgo nutricional al diagnóstico y periódicamente.</p>
+    </div>
+    <div class="eval-step">
+      <div class="eval-step-n">2</div>
+      <h5>Evaluación</h5>
+      <p>VGS-OP (estándar de oro), GLIM, composición corporal por TC L3 o bioimpedancia.</p>
+    </div>
+    <div class="eval-step">
+      <div class="eval-step-n">3</div>
+      <h5>Diagnóstico</h5>
+      <p>Clasificar: bien nutrido, en riesgo, desnutrición moderada o severa. Estadio Fearon.</p>
+    </div>
+    <div class="eval-step">
+      <div class="eval-step-n">4</div>
+      <h5>Intervención</h5>
+      <p>Requerimientos ESPEN, elección de vía (oral/enteral/parenteral), monitoreo periódico.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:28px;color:var(--green-900);margin-bottom:8px">Paso 1 · Herramientas de tamizaje</h3>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:24px;font-style:italic">ESPEN 2021: todo paciente oncológico debe ser tamizado al diagnóstico y de forma periódica durante el tratamiento.</p>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-head"><h4>MST</h4><div class="acronym">Malnutrition Screening Tool</div></div>
+      <div class="tool-body">
+        <div class="tool-ind">Ambulatorio · Quimioterapia</div>
+        <ul>
+          <li>¿Ha perdido peso involuntariamente?</li>
+          <li>¿Cuánto peso ha perdido?</li>
+          <li>¿Ha comido menos por falta de apetito?</li>
+        </ul>
+        <div class="tool-cutoff">≥ 2 puntos: riesgo nutricional</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-head"><h4>NRS-2002</h4><div class="acronym">Nutritional Risk Screening</div></div>
+      <div class="tool-body">
+        <div class="tool-ind">Paciente hospitalizado</div>
+        <ul>
+          <li>IMC &lt; 20.5</li>
+          <li>Pérdida de peso reciente</li>
+          <li>Reducción de la ingesta</li>
+          <li>Severidad de enfermedad</li>
+        </ul>
+        <div class="tool-cutoff">≥ 3 puntos: riesgo nutricional</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-head"><h4>MUST</h4><div class="acronym">Malnutrition Universal Screening Tool</div></div>
+      <div class="tool-body">
+        <div class="tool-ind">Atención primaria / comunidad</div>
+        <ul>
+          <li>IMC &lt; 20.5</li>
+          <li>% pérdida de peso involuntaria</li>
+          <li>Efecto de enfermedad aguda</li>
+        </ul>
+        <div class="tool-cutoff">≥ 2 puntos: alto riesgo</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:28px;color:var(--green-900);margin:60px 0 8px">Paso 2 · VGS-OP: el estándar de oro</h3>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:24px">Valoración Global Subjetiva — Oncológica del Paciente (Ottery, 1996).</p>
+
+  <div class="vgs-wrap">
+    <div class="vgs-info">
+      <h4>Componentes evaluados</h4>
+      <p>Herramienta validada como estándar para evaluación nutricional en cáncer
+      <span class="mono">(ESPEN, ASPEN, FELANPE)</span>. Combina autoinforme del paciente y examen del clínico.</p>
+      <h6>Dimensiones</h6>
+      <ul>
+        <li>Peso y cambios recientes (1 y 6 meses)</li>
+        <li>Ingesta dietaria habitual y actual</li>
+        <li>Síntomas de impacto nutricional (SIN)</li>
+        <li>Capacidad funcional</li>
+        <li>Demanda metabólica de la enfermedad</li>
+        <li>Examen físico (grasa, músculo, líquido)</li>
+      </ul>
+    </div>
+    <div class="vgs-cats">
+      <div class="vgs-cat vgs-cat-A">
+        <div class="letter">A</div>
+        <div class="info">
+          <h5>Bien nutrido</h5>
+          <p>Sin pérdida significativa, ingesta adecuada, sin síntomas de impacto nutricional.</p>
+        </div>
+      </div>
+      <div class="vgs-cat vgs-cat-B">
+        <div class="letter">B</div>
+        <div class="info">
+          <h5>Desnutrición moderada / riesgo</h5>
+          <p>Pérdida 5–10%, reducción de ingesta, algunos síntomas y/o pérdida leve de grasa o músculo.</p>
+        </div>
+      </div>
+      <div class="vgs-cat vgs-cat-C">
+        <div class="letter">C</div>
+        <div class="info">
+          <h5>Desnutrición severa</h5>
+          <p>Pérdida &gt; 10%, ingesta muy baja, múltiples síntomas, pérdida franca de masa magra y grasa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPEN -->
+  <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:28px;color:var(--green-900);margin:60px 0 8px">Paso 3 · Estimación de requerimientos</h3>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:24px">Recomendaciones ESPEN 2021 en cáncer.</p>
+
+  <div class="espen-wrap">
+    <h4>Guía rápida ESPEN 2021</h4>
+    <div class="cite">Muscaritoli M, et al. Clin Nutr 2021;40:2898–2913</div>
+    <table class="espen-table">
+      <thead>
+        <tr>
+          <th>Nutriente</th>
+          <th>Recomendación</th>
+          <th>Comentario clínico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Energía</td>
+          <td>25–30 kcal/kg/día</td>
+          <td>Puede llegar a 30–35 si caquexia o hipermetabolismo confirmado</td>
+        </tr>
+        <tr>
+          <td>Proteína</td>
+          <td>1.0–1.5 g/kg/día</td>
+          <td>Hasta 2 g/kg si caquexia + sarcopenia y función renal adecuada</td>
+        </tr>
+        <tr>
+          <td>Grasas</td>
+          <td>35–50% del VET</td>
+          <td>Útil cuando hay resistencia a insulina o intolerancia a carbohidratos</td>
+        </tr>
+        <tr>
+          <td>Líquidos</td>
+          <td>30–35 mL/kg/día</td>
+          <td>Ajustar por fiebre, vómito, diarrea, ostomía o falla renal</td>
+        </tr>
+        <tr>
+          <td>Omega-3 (EPA)</td>
+          <td>≥ 2 g/día (caquexia)</td>
+          <td>Evidencia en preservación de masa magra y mejoría del apetito</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="espen-modulators">
+      <h6>Factores que modulan los requerimientos</h6>
+      <ul class="espen-mod-list">
+        <li>Tipo y estadio tumoral</li>
+        <li>Tratamiento activo (quimio, radio, cirugía)</li>
+        <li>Fiebre / sepsis / infección</li>
+        <li>Síntomas de impacto nutricional</li>
+        <li>Actividad física y función</li>
+        <li>Composición corporal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 CALCULADORA ============ -->
+<section id="calc" class="calc-section">
+  <div class="section-label">06 · Aplicación clínica</div>
+  <h2 class="section-title">Calculadora <em>ESPEN 2021</em></h2>
+  <p style="font-size:15px;color:rgba(245,239,222,.78);max-width:680px;margin-bottom:36px;line-height:1.6">
+    Estima los requerimientos energético-proteicos individualizados según las guías ESPEN para
+    paciente oncológico. <em style="color:var(--gold-500)">Herramienta educativa — no reemplaza el juicio clínico.</em>
+  </p>
+
+  <div class="calc-wrap">
+    <div class="calc-input">
+      <h4>Datos del paciente</h4>
+      <div class="input-group">
+        <label>Peso actual <span class="unit">kg</span></label>
+        <input type="number" id="weight" placeholder="Ej: 62" step="0.1" min="20" max="200">
+      </div>
+      <div class="input-group">
+        <label>Talla <span class="unit">cm</span></label>
+        <input type="number" id="height" placeholder="Ej: 165" min="100" max="220">
+      </div>
+      <div class="input-group">
+        <label>Estado clínico</label>
+        <div class="input-radio" id="statusRadio">
+          <label data-val="estable" class="selected"><input type="radio" name="status" value="estable" checked>Estable</label>
+          <label data-val="precaquexia"><input type="radio" name="status" value="precaquexia">Pre-caquexia</label>
+          <label data-val="caquexia"><input type="radio" name="status" value="caquexia">Caquexia</label>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Función renal</label>
+        <select id="renal">
+          <option value="normal">Normal (sin restricción proteica)</option>
+          <option value="alterada">Alterada (limitar proteína)</option>
+        </select>
+      </div>
+      <button class="btn-calc" id="btnCalc">Calcular requerimientos</button>
+    </div>
+    <div class="calc-output">
+      <div class="calc-output-empty" id="calcEmpty">
+        Ingresa los datos del paciente y presiona <strong style="color:var(--gold-500)">"Calcular"</strong> para obtener<br>los requerimientos según ESPEN 2021.
+      </div>
+      <div class="calc-result" id="calcResult">
+        <h4>Requerimientos estimados</h4>
+        <div class="result-item">
+          <div class="lbl">Energía total<small>kcal/día</small></div>
+          <div class="val" id="rEnergy">—</div>
+        </div>
+        <div class="result-item">
+          <div class="lbl">Proteínas<small>g/día</small></div>
+          <div class="val" id="rProtein">—</div>
+        </div>
+        <div class="result-item">
+          <div class="lbl">Líquidos<small>mL/día</small></div>
+          <div class="val" id="rFluids">—</div>
+        </div>
+        <div class="result-item">
+          <div class="lbl">IMC<small>kg/m²</small></div>
+          <div class="val" id="rBMI">—</div>
+        </div>
+        <div class="result-note" id="rNote"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="quiz-section">
+  <div class="section-label">Autoevaluación</div>
+  <h2 class="section-title">Pon a prueba <em>tu aprendizaje</em></h2>
+
+  <div class="quiz-wrap">
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress">
+        <span>Pregunta <span id="qNum">1</span> de <span id="qTotal">6</span></span>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill"></div></div>
+        <span><span id="qScore">0</span> aciertos</span>
+      </div>
+      <div class="quiz-question" id="qText"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+      <div class="quiz-controls">
+        <button class="btn-quiz" id="btnReset">Reiniciar</button>
+        <button class="btn-quiz gold" id="btnNext" disabled>Siguiente →</button>
+      </div>
+    </div>
+
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-score"><span id="finalScore">0</span>/<span id="finalTotal">6</span></div>
+      <div class="quiz-result-msg" id="finalMsg">¡Excelente trabajo!</div>
+      <button class="btn-quiz gold" id="btnRetry">Intentar de nuevo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <h2 class="footer-title">Muchas <em>gracias</em></h2>
+  <div class="footer-author">Juan David Serna Zuluaga, MD, MSc</div>
+  <div class="footer-roles">
+    Médico · Docente de Fisiopatología y Nutrición<br>
+    Universidad Católica de Manizales — Programa de Nutrición y Dietética · 2026
+  </div>
+  <div class="footer-meta">
+    Recurso educativo interactivo · Material complementario para la clase de Fisiopatología Aplicada
+  </div>
+</footer>
+
+<script>
+// ============ NAVEGACIÓN: progress bar + active link ============
+const progressBar = document.getElementById('navProgress');
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = ['epi','fisio','caquexia','tipos','valoracion','calc','quiz'].map(id=>document.getElementById(id));
+
+function onScroll(){
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progressBar.style.width = pct + '%';
+
+  // active link
+  let active = null;
+  for(const s of sections){
+    if(!s) continue;
+    const r = s.getBoundingClientRect();
+    if(r.top <= 140 && r.bottom > 140){ active = s.id; break; }
+  }
+  navLinks.forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href') === '#'+active);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// ============ ANIMAR BARRAS AL ENTRAR EN VISTA ============
+const barFills = document.querySelectorAll('.bar-fill');
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.w + '%';
+      barObserver.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+barFills.forEach(b=>barObserver.observe(b));
+
+// ============ TABS DE TIPOS DE CÁNCER ============
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+target).classList.add('active');
+  });
+});
+
+// ============ CALCULADORA ESPEN ============
+const statusRadio = document.getElementById('statusRadio');
+statusRadio.querySelectorAll('label').forEach(lbl=>{
+  lbl.addEventListener('click',()=>{
+    statusRadio.querySelectorAll('label').forEach(l=>l.classList.remove('selected'));
+    lbl.classList.add('selected');
+    lbl.querySelector('input').checked = true;
+  });
+});
+
+document.getElementById('btnCalc').addEventListener('click', ()=>{
+  const w = parseFloat(document.getElementById('weight').value);
+  const h = parseFloat(document.getElementById('height').value);
+  const status = document.querySelector('input[name="status"]:checked').value;
+  const renal = document.getElementById('renal').value;
+
+  if(!w || !h || w<20 || h<100){
+    alert('Por favor ingresa valores válidos de peso y talla.');
+    return;
+  }
+
+  let kcalMin, kcalMax, protMin, protMax, note;
+
+  if(status === 'estable'){
+    kcalMin = w*25; kcalMax = w*30;
+    protMin = w*1.0; protMax = w*1.2;
+    note = 'Paciente clínicamente estable: aplicar rango basal ESPEN. Reevaluar mensualmente.';
+  } else if(status === 'precaquexia'){
+    kcalMin = w*28; kcalMax = w*32;
+    protMin = w*1.2; protMax = w*1.5;
+    note = '⚠ Ventana terapéutica óptima: intervención precoz puede modificar la trayectoria de la caquexia.';
+  } else {
+    kcalMin = w*30; kcalMax = w*35;
+    protMin = w*1.5; protMax = w*2.0;
+    note = '⚠ Caquexia: priorizar densidad energética, considerar omega-3 (EPA ≥ 2 g/día) y abordaje multimodal con ejercicio.';
+  }
+
+  if(renal === 'alterada'){
+    protMax = Math.min(protMax, w*1.0);
+    protMin = Math.min(protMin, w*0.8);
+    note += ' Función renal alterada: proteína ajustada a 0.8–1.0 g/kg, individualizar con nefrología.';
+  }
+
+  const fluidsMin = w*30, fluidsMax = w*35;
+  const bmi = w / ((h/100)**2);
+
+  document.getElementById('rEnergy').innerHTML = Math.round(kcalMin)+'–'+Math.round(kcalMax);
+  document.getElementById('rProtein').innerHTML = protMin.toFixed(0)+'–'+protMax.toFixed(0);
+  document.getElementById('rFluids').innerHTML = Math.round(fluidsMin)+'–'+Math.round(fluidsMax);
+
+  let bmiLabel = '';
+  if(bmi<18.5) bmiLabel = ' <small>· bajo peso</small>';
+  else if(bmi<25) bmiLabel = ' <small>· normal</small>';
+  else if(bmi<30) bmiLabel = ' <small>· sobrepeso</small>';
+  else bmiLabel = ' <small>· obesidad</small>';
+  document.getElementById('rBMI').innerHTML = bmi.toFixed(1) + bmiLabel;
+
+  document.getElementById('rNote').textContent = note;
+  document.getElementById('calcEmpty').style.display = 'none';
+  document.getElementById('calcResult').classList.add('show');
+});
+
+// ============ QUIZ ============
+const questions = [
+  {
+    q: 'En el efecto Warburg, la célula tumoral preferentemente convierte glucosa en:',
+    options: [
+      'CO₂ y agua mediante fosforilación oxidativa completa',
+      'Lactato, incluso en presencia de oxígeno',
+      'Glucógeno como reserva energética',
+      'Cuerpos cetónicos para suplir el SNC'
+    ],
+    correct: 1,
+    explain: 'El efecto Warburg describe el consumo masivo de glucosa con producción preferencial de lactato (glucólisis aerobia), generando solo 2 ATP por glucosa frente a 36 ATP por fosforilación oxidativa. Esta ineficiencia "desperdicia" calorías del huésped.'
+  },
+  {
+    q: 'Según los criterios de Fearon (Lancet Oncol 2011), una pérdida de peso > 5% en 6 meses corresponde a:',
+    options: [
+      'Pre-caquexia',
+      'Caquexia',
+      'Caquexia refractaria',
+      'Sarcopenia aislada'
+    ],
+    correct: 1,
+    explain: 'Caquexia se define por pérdida > 5% en 6 meses, o IMC < 20 con pérdida > 2%, o sarcopenia con pérdida > 2%. La pre-caquexia es ≤ 5% con anorexia leve, y la refractaria implica catabolismo no revertible y sobrevida esperada < 3 meses.'
+  },
+  {
+    q: '¿Cuál es la herramienta considerada estándar de oro para la evaluación nutricional en oncología?',
+    options: [
+      'NRS-2002',
+      'MUST',
+      'VGS-OP (Valoración Global Subjetiva — Oncológica del Paciente, Ottery 1996)',
+      'Albúmina sérica aislada'
+    ],
+    correct: 2,
+    explain: 'La VGS-OP de Ottery (1996) está validada por ESPEN, ASPEN y FELANPE como estándar para evaluación nutricional en cáncer. Combina autoinforme del paciente y examen del clínico, clasificando en categorías A (bien nutrido), B (riesgo/moderada) y C (severa). NRS-2002 y MUST son herramientas de tamizaje, no de evaluación.'
+  },
+  {
+    q: 'Un paciente con caquexia oncológica y función renal adecuada requiere de proteína:',
+    options: [
+      '0.6–0.8 g/kg/día',
+      '1.0–1.2 g/kg/día',
+      'Hasta 2.0 g/kg/día',
+      'Sin requerimiento específico por encima de lo basal'
+    ],
+    correct: 2,
+    explain: 'ESPEN 2021 recomienda 1.0–1.5 g/kg/día en cáncer en general, y hasta 2.0 g/kg/día en caquexia con sarcopenia y función renal adecuada. El objetivo es contrarrestar la proteólisis muscular acelerada inducida por la inflamación sistémica.'
+  },
+  {
+    q: 'En cáncer colorrectal, ¿cuál grupo de alimentos clasifica la IARC como carcinógeno del grupo 1?',
+    options: [
+      'Carnes rojas',
+      'Carnes procesadas',
+      'Lácteos enteros',
+      'Granos refinados'
+    ],
+    correct: 1,
+    explain: 'La IARC clasifica las carnes procesadas (embutidos, salchichas, jamón curado) en el grupo 1 (carcinógeno para humanos) y las carnes rojas en el grupo 2A (probablemente carcinógenas). La fibra dietaria ≥ 25–30 g/día es un factor protector clave.'
+  },
+  {
+    q: 'En un paciente con cáncer de pulmón y caquexia, ¿qué suplemento tiene evidencia de preservar masa magra?',
+    options: [
+      'Aminoácidos ramificados (BCAA) a dosis altas',
+      'Glutamina enteral exclusiva',
+      'Omega-3 (EPA) ≥ 2 g/día',
+      'Carnitina como antioxidante'
+    ],
+    correct: 2,
+    explain: 'ESPEN 2021 reconoce evidencia para omega-3 (EPA) ≥ 2 g/día en caquexia oncológica, con beneficios en preservación de masa magra y mejoría del apetito. Los BCAA y la glutamina tienen indicaciones más específicas (encefalopatía hepática e intestino corto, respectivamente).'
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+const qNumEl = document.getElementById('qNum');
+const qTotalEl = document.getElementById('qTotal');
+const qScoreEl = document.getElementById('qScore');
+const qFillEl = document.getElementById('qFill');
+const qTextEl = document.getElementById('qText');
+const qOptionsEl = document.getElementById('qOptions');
+const qFeedbackEl = document.getElementById('qFeedback');
+const btnNext = document.getElementById('btnNext');
+const btnReset = document.getElementById('btnReset');
+const quizCard = document.getElementById('quizCard');
+const quizResult = document.getElementById('quizResult');
+
+qTotalEl.textContent = questions.length;
+document.getElementById('finalTotal').textContent = questions.length;
+
+function loadQuestion(){
+  answered = false;
+  const q = questions[currentQ];
+  qNumEl.textContent = currentQ + 1;
+  qScoreEl.textContent = score;
+  qFillEl.style.width = ((currentQ) / questions.length * 100) + '%';
+  qTextEl.textContent = q.q;
+  qFeedbackEl.classList.remove('show','ok','no');
+  qFeedbackEl.innerHTML = '';
+  btnNext.disabled = true;
+  btnNext.textContent = (currentQ === questions.length - 1) ? 'Ver resultado →' : 'Siguiente →';
+
+  qOptionsEl.innerHTML = '';
+  q.options.forEach((opt, i)=>{
+    const letter = String.fromCharCode(65 + i);
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${opt}</span>`;
+    btn.addEventListener('click', ()=>selectOption(i, btn));
+    qOptionsEl.appendChild(btn);
+  });
+}
+
+function selectOption(i, btn){
+  if(answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const allOptions = qOptionsEl.querySelectorAll('.quiz-option');
+
+  allOptions.forEach((o, idx)=>{
+    o.classList.add('disabled');
+    if(idx === q.correct) o.classList.add('correct');
+    if(idx === i && i !== q.correct) o.classList.add('incorrect');
+  });
+
+  if(i === q.correct){
+    score++;
+    qScoreEl.textContent = score;
+    qFeedbackEl.classList.add('show','ok');
+    qFeedbackEl.innerHTML = `<strong>✓ Correcto</strong>${q.explain}`;
+  } else {
+    qFeedbackEl.classList.add('show','no');
+    qFeedbackEl.innerHTML = `<strong>✗ Incorrecto</strong>${q.explain}`;
+  }
+  btnNext.disabled = false;
+}
+
+btnNext.addEventListener('click', ()=>{
+  if(currentQ === questions.length - 1){
+    showResult();
+  } else {
+    currentQ++;
+    loadQuestion();
+  }
+});
+
+btnReset.addEventListener('click', resetQuiz);
+document.getElementById('btnRetry').addEventListener('click', resetQuiz);
+
+function resetQuiz(){
+  currentQ = 0;
+  score = 0;
+  quizResult.classList.remove('show');
+  quizCard.style.display = 'block';
+  loadQuestion();
+}
+
+function showResult(){
+  qFillEl.style.width = '100%';
+  quizCard.style.display = 'none';
+  quizResult.classList.add('show');
+  document.getElementById('finalScore').textContent = score;
+  const pct = score / questions.length;
+  let msg;
+  if(pct === 1) msg = '🏆 ¡Perfecto! Dominio sobresaliente del tema.';
+  else if(pct >= 0.83) msg = '✨ ¡Excelente! Buen manejo de los conceptos clave.';
+  else if(pct >= 0.67) msg = '👍 Buen desempeño. Repasa los conceptos donde fallaste.';
+  else if(pct >= 0.5) msg = '📚 Vas por buen camino. Revisa la sección de Caquexia y ESPEN.';
+  else msg = '🔄 Te recomiendo repasar el material y volver a intentarlo.';
+  document.getElementById('finalMsg').textContent = msg;
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
